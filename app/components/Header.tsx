@@ -40,8 +40,8 @@ const Header = () => {
     <header
       className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
         isScrolled
-          ? "border-[#e5dfd5] bg-[#faf8f4]/95 backdrop-blur-sm"
-          : "border-[#e5dfd5]/70 bg-[#faf8f4]"
+          ? "border-background-warm-dark bg-background-cream/95 backdrop-blur-xs"
+          : "border-background-warm-dark/70 bg-background-cream"
       }`}
     >
       <div className="mx-auto max-w-6xl px-6">
@@ -49,12 +49,12 @@ const Header = () => {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-baseline gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b2f] focus-visible:ring-offset-2"
+            className="flex items-baseline gap-2.5 text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-bronze focus-visible:ring-offset-2"
           >
-            <span className="font-serif text-xl font-medium tracking-tight text-[#172026]">
+            <span className="font-serif text-xl font-medium tracking-tight text-brand-dark">
               L&amp;G Directa
             </span>
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[#7b848a] sm:inline">
+            <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-brand-light sm:inline">
               Consultoria
             </span>
           </button>
@@ -65,7 +65,7 @@ const Header = () => {
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className="text-sm font-medium text-[#525b61] transition-colors hover:text-[#172026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b2f] focus-visible:ring-offset-2"
+                className="text-sm font-medium text-brand-medium transition-colors hover:text-brand-dark focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-bronze focus-visible:ring-offset-2"
               >
                 {item.label}
               </button>
@@ -73,7 +73,7 @@ const Header = () => {
             <button
               type="button"
               onClick={() => scrollToSection("contact")}
-              className="rounded-md bg-[#172026] px-4 py-2 text-sm font-medium text-[#faf8f4] transition-colors hover:bg-[#27343d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b2f] focus-visible:ring-offset-2"
+              className="rounded-md bg-brand-dark px-4 py-2 text-sm font-medium text-background-cream transition-colors hover:bg-[#27343d] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-bronze focus-visible:ring-offset-2"
             >
               Agendar conversa
             </button>
@@ -85,7 +85,7 @@ const Header = () => {
               aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#e5dfd5] text-[#172026] transition-colors hover:bg-[#f3efe7]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-background-warm-dark text-brand-dark transition-colors hover:bg-background-warm"
             >
               {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -99,7 +99,7 @@ const Header = () => {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="overflow-hidden border-t border-[#e5dfd5] md:hidden"
+              className="overflow-hidden border-t border-background-warm-dark md:hidden"
             >
               <nav className="flex flex-col gap-1 py-3" aria-label="Navegação móvel">
                 {navItems.map((item) => (
@@ -107,7 +107,7 @@ const Header = () => {
                     key={item.id}
                     type="button"
                     onClick={() => scrollToSection(item.id)}
-                    className="rounded-md px-3 py-2 text-left text-sm font-medium text-[#525b61] transition-colors hover:bg-[#f3efe7] hover:text-[#172026]"
+                    className="rounded-md px-3 py-2 text-left text-sm font-medium text-brand-medium transition-colors hover:bg-background-warm hover:text-brand-dark"
                   >
                     {item.label}
                   </button>

@@ -96,16 +96,16 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="bg-[#faf8f4] py-20">
+    <section id="services" className="bg-background-cream py-20">
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9a6b2f]">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-brand-bronze">
             Áreas de atuação
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-[#172026] sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-brand-dark sm:text-4xl">
             Nossos Serviços
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#525b61]">
+          <p className="mt-4 text-base leading-relaxed text-brand-medium">
             Frentes especializadas para estruturar governança, acelerar processos e orientar
             decisões com base em dados.
           </p>
@@ -117,17 +117,17 @@ const Services = () => {
             return (
               <article
                 key={service.code}
-                className="flex flex-col rounded-lg border border-[#e5dfd5] bg-white p-6 transition-colors hover:border-[#cfc6b6]"
+                className="flex flex-col rounded-lg border border-background-warm-dark bg-white p-6 transition-colors hover:border-[#cfc6b6]"
               >
                 <div className="mb-4 flex items-center justify-between">
-                  <span className="font-mono text-xs font-medium tracking-wider text-[#9a6b2f]">
+                  <span className="font-mono text-xs font-medium tracking-wider text-brand-bronze">
                     {service.code}
                   </span>
-                  <service.icon className="h-5 w-5 text-[#172026]" strokeWidth={1.75} />
+                  <service.icon className="h-5 w-5 text-brand-dark" strokeWidth={1.75} />
                 </div>
 
-                <h3 className="text-lg font-semibold text-[#172026]">{service.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#525b61]">
+                <h3 className="text-lg font-semibold text-brand-dark">{service.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-brand-medium">
                   {service.description}
                 </p>
 
@@ -135,13 +135,13 @@ const Services = () => {
                   type="button"
                   onClick={() => handleToggle(index)}
                   aria-expanded={isExpanded}
-                  className="mt-6 inline-flex w-full items-center justify-between rounded-md border border-[#e5dfd5] bg-[#faf8f4] px-4 py-2.5 text-sm font-medium text-[#172026] transition-colors hover:bg-[#f3efe7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b2f]"
+                  className="mt-6 inline-flex w-full items-center justify-between rounded-md border border-background-warm-dark bg-background-cream px-4 py-2.5 text-sm font-medium text-brand-dark transition-colors hover:bg-background-warm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-bronze"
                 >
                   <span>{isExpanded ? "Ocultar escopo" : "Ver entregas"}</span>
                   {isExpanded ? (
-                    <ChevronUp className="h-4 w-4 text-[#525b61]" />
+                    <ChevronUp className="h-4 w-4 text-brand-medium" />
                   ) : (
-                    <ChevronDown className="h-4 w-4 text-[#525b61]" />
+                    <ChevronDown className="h-4 w-4 text-brand-medium" />
                   )}
                 </button>
 
@@ -154,11 +154,11 @@ const Services = () => {
                       transition={{ duration: 0.22 }}
                       className="overflow-hidden"
                     >
-                      <ul className="mt-4 space-y-2 border-t border-[#e5dfd5] pt-4 text-sm text-[#525b61]">
+                      <ul className="mt-4 space-y-2 border-t border-background-warm-dark pt-4 text-sm text-brand-medium">
                         {service.details.map((detail, idx) => (
                           <li key={idx} className="flex items-start gap-2.5">
                             <span
-                              className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#9a6b2f]"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-bronze"
                               aria-hidden="true"
                             />
                             <span>{detail}</span>

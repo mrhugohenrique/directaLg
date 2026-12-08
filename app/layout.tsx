@@ -4,7 +4,7 @@ import "./globals.css";
 
 // Fontes self-hosted (Fontsource, licença OFL) para que o build não dependa do Google Fonts.
 const dmSans = localFont({
-  variable: "--font-sans",
+  variable: "--font-dm-sans",
   src: "./fonts/dm-sans-latin-wght-normal.woff2",
   weight: "100 1000",
   style: "normal",
@@ -12,7 +12,7 @@ const dmSans = localFont({
 });
 
 const newsreader = localFont({
-  variable: "--font-serif",
+  variable: "--font-newsreader",
   src: "./fonts/newsreader-latin-wght-normal.woff2",
   weight: "200 800",
   adjustFontFallback: "Times New Roman",
@@ -21,7 +21,7 @@ const newsreader = localFont({
 });
 
 const ibmPlexMono = localFont({
-  variable: "--font-mono",
+  variable: "--font-ibm-plex-mono",
   src: [
     { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
     { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
@@ -45,7 +45,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${dmSans.variable} ${newsreader.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="font-sans antialiased bg-[#faf8f4] text-[#172026]">
+      <body className="font-sans antialiased bg-background-cream text-brand-dark">
         {children}
       </body>
     </html>

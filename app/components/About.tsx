@@ -44,16 +44,16 @@ const aboutData: AboutCard[] = [
 
 const About = () => {
   return (
-    <section id="about" className="border-y border-[#e5dfd5] bg-[#f3efe7] py-20">
+    <section id="about" className="border-y border-background-warm-dark bg-background-warm py-20">
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9a6b2f]">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-brand-bronze">
             Sobre a L&amp;G Directa
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-[#172026] sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-brand-dark sm:text-4xl">
             Estrutura executiva para negócios que exigem continuidade.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#525b61]">
+          <p className="mt-4 text-base leading-relaxed text-brand-medium">
             Atuamos na transformação organizacional e tecnológica das empresas, conectando
             governança, planejamento e dados gerenciais em resultados práticos.
           </p>
@@ -67,17 +67,17 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35, delay: index * 0.05 }}
-              className="flex flex-col justify-between rounded-lg border border-[#e5dfd5] bg-white p-6"
+              className="flex flex-col justify-between rounded-lg border border-background-warm-dark bg-white p-6"
             >
               <div>
                 <div className="mb-4 flex items-center justify-between">
-                  <span className="font-mono text-xs font-medium tracking-wider text-[#9a6b2f]">
+                  <span className="font-mono text-xs font-medium tracking-wider text-brand-bronze">
                     {card.code}
                   </span>
-                  <card.icon className="h-5 w-5 text-[#525b61]" strokeWidth={1.75} />
+                  <card.icon className="h-5 w-5 text-brand-medium" strokeWidth={1.75} />
                 </div>
-                <h3 className="text-lg font-semibold text-[#172026]">{card.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#525b61]">
+                <h3 className="text-lg font-semibold text-brand-dark">{card.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-brand-medium">
                   {card.description}
                 </p>
               </div>
