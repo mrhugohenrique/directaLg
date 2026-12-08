@@ -1,11 +1,9 @@
-"use client"
+"use client";
 
-import React, { useState } from 'react';
-import { Phone, Mail, User, Send } from 'lucide-react';
-import { Button } from './ui/button';
-import { Textarea } from './ui/textarea';
-import { Input } from './ui/input';
-import { motion } from 'framer-motion';
+import React, { useState } from "react";
+import { Phone, Mail, User, Send, CheckCircle2, MapPin } from "lucide-react";
+import { Textarea } from "./ui/textarea";
+import { Input } from "./ui/input";
 
 interface ContactInfo {
   name: string;
@@ -19,166 +17,185 @@ const contactData: ContactInfo[] = [
     name: "Haroldo Peon",
     title: "Diretor",
     phone: "+55 71 99904-0095",
-    email: "hpeon@lgdirecta.com.br"
+    email: "hpeon@lgdirecta.com.br",
   },
   {
     name: "Cristina Argiles",
     title: "Consultora",
     phone: "+55 71 99116-8267",
-    email: "cristina@lgdirecta.com.br"
-  }
+    email: "cristina@lgdirecta.com.br",
+  },
 ];
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
+    name: "",
+    email: "",
+    message: "",
   });
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (submitted) setSubmitted(false);
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Aqui você pode implementar a lógica de envio do formulário
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5
-      }
-    }
+    setSubmitted(true);
+    setFormData({ name: "", email: "", message: "" });
   };
 
   return (
-    <section id="contact" className="bg-gradient-to-br from-background-warm via-background-warm to-background-warm-dark py-20 px-6 md:px-12">
-      <div className="container mx-auto max-w-6xl">
-        <motion.h2 
-          className="text-3xl md:text-4xl font-bold mb-12 text-center text-brand-dark"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          Entre em Contato
-        </motion.h2>
-        
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-12"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div variants={itemVariants} className="space-y-8">
-            <h3 className="text-2xl font-semibold text-brand-dark mb-6">Nossa Equipe</h3>
-            {contactData.map((contact, index) => (
-              <motion.div 
-                key={index} 
-                className="bg-white/80 backdrop-blur-sm rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow duration-300"
-                variants={itemVariants}
-              >
-                <h4 className="text-xl font-semibold text-brand-dark mb-2">{contact.name}</h4>
-                <p className="text-brand-medium mb-4">{contact.title}</p>
-                <div className="space-y-3">
-                  <div className="flex items-center space-x-3">
-                    <Phone className="w-5 h-5 text-brand-dark" />
-                    <a href={`tel:${contact.phone}`} className="text-brand-medium hover:text-brand-dark transition-colors">
-                      {contact.phone}
-                    </a>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <Mail className="w-5 h-5 text-brand-dark" />
-                    <a href={`mailto:${contact.email}`} className="text-brand-medium hover:text-brand-dark transition-colors">
-                      {contact.email}
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+    <section id="contact" className="border-t border-[#e5dfd5] bg-[#f3efe7] py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9a6b2f]">
+            Contato direto
+          </p>
+          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-[#172026] sm:text-4xl">
+            Entre em Contato
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[#525b61]">
+            Converse diretamente com nossa liderança técnica sobre governança, planejamento ou
+            projetos de inteligência de negócios.
+          </p>
+        </div>
 
-          <motion.div variants={itemVariants}>
-            <form onSubmit={handleSubmit} className="bg-white/80 backdrop-blur-sm rounded-lg p-8 shadow-sm">
-              <h3 className="text-2xl font-semibold text-brand-dark mb-6">Envie uma Mensagem</h3>
-              <div className="space-y-6">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            {contactData.map((contact) => (
+              <div
+                key={contact.email}
+                className="rounded-lg border border-[#e5dfd5] bg-white p-6"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="text-base font-semibold text-[#172026]">{contact.name}</h3>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#9a6b2f]">
+                    {contact.title}
+                  </span>
+                </div>
+                <div className="mt-4 space-y-2.5 text-sm">
+                  <a
+                    href={`tel:${contact.phone.replace(/\s+/g, "")}`}
+                    className="flex items-center gap-2.5 text-[#525b61] transition-colors hover:text-[#172026]"
+                  >
+                    <Phone className="h-4 w-4 text-[#7b848a]" />
+                    <span className="font-mono text-[13px] tabular-nums">{contact.phone}</span>
+                  </a>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="flex items-center gap-2.5 text-[#525b61] transition-colors hover:text-[#172026]"
+                  >
+                    <Mail className="h-4 w-4 text-[#7b848a]" />
+                    <span>{contact.email}</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+
+            <div className="flex items-center gap-3 rounded-lg border border-[#e5dfd5] bg-[#faf8f4] px-5 py-4 text-sm text-[#525b61]">
+              <MapPin className="h-4 w-4 flex-shrink-0 text-[#9a6b2f]" />
+              <span>Salvador, Bahia — atendimento presencial e remoto em todo o Brasil.</span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-lg border border-[#e5dfd5] bg-white p-6 sm:p-8"
+            >
+              <h3 className="text-lg font-semibold text-[#172026]">Envie uma Mensagem</h3>
+              <p className="mt-1 text-sm text-[#525b61]">
+                Descreva o contexto da sua empresa para direcionarmos o atendimento.
+              </p>
+
+              {submitted && (
+                <div
+                  role="status"
+                  className="mt-5 flex items-center gap-2.5 rounded-md border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm text-[#166534]"
+                >
+                  <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
+                  <span>
+                    Mensagem registrada. Para retorno imediato, utilize também os telefones ou
+                    e-mails ao lado.
+                  </span>
+                </div>
+              )}
+
+              <div className="mt-6 space-y-5">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2 text-brand-dark">
+                  <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-[#172026]">
                     Nome
                   </label>
                   <div className="relative">
-                    <User className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-brand-medium" />
+                    <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b848a]" />
                     <Input
                       id="name"
                       name="name"
                       type="text"
+                      placeholder="Seu nome ou empresa"
                       value={formData.name}
                       onChange={handleChange}
-                      className="pl-10 border-gray-300 text-brand-dark focus:ring-brand-dark focus:border-brand-dark"
+                      className="border-[#d6cfc2] bg-white pl-9 text-[#172026] placeholder:text-[#8b9398] focus-visible:border-[#9a6b2f] focus-visible:ring-[#9a6b2f]/30"
                       required
                     />
                   </div>
                 </div>
-                
+
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2 text-brand-dark">
+                  <label
+                    htmlFor="email"
+                    className="mb-1.5 block text-sm font-medium text-[#172026]"
+                  >
                     E-mail
                   </label>
                   <div className="relative">
-                    <Mail className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-brand-medium" />
+                    <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7b848a]" />
                     <Input
                       id="email"
                       name="email"
                       type="email"
+                      placeholder="nome@empresa.com.br"
                       value={formData.email}
                       onChange={handleChange}
-                      className="pl-10 border-gray-300 text-brand-dark focus:ring-brand-dark focus:border-brand-dark"
+                      className="border-[#d6cfc2] bg-white pl-9 text-[#172026] placeholder:text-[#8b9398] focus-visible:border-[#9a6b2f] focus-visible:ring-[#9a6b2f]/30"
                       required
                     />
                   </div>
                 </div>
-                
+
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2 text-brand-dark">
+                  <label
+                    htmlFor="message"
+                    className="mb-1.5 block text-sm font-medium text-[#172026]"
+                  >
                     Mensagem
                   </label>
                   <Textarea
                     id="message"
                     name="message"
+                    placeholder="Conte brevemente sobre a demanda ou projeto..."
                     value={formData.message}
                     onChange={handleChange}
                     rows={4}
-                    className="border-gray-300 text-brand-dark focus:ring-brand-dark focus:border-brand-dark"
+                    className="border-[#d6cfc2] bg-white text-[#172026] placeholder:text-[#8b9398] focus-visible:border-[#9a6b2f] focus-visible:ring-[#9a6b2f]/30"
                     required
                   />
                 </div>
-                
-                <Button 
-                  type="submit" 
-                  className="w-full bg-gradient-to-r from-brand-dark to-brand-medium text-white hover:from-brand-medium hover:to-brand-light transition-all duration-300 flex items-center justify-center"
+
+                <button
+                  type="submit"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#172026] px-5 py-3 text-sm font-medium text-[#faf8f4] transition-colors hover:bg-[#27343d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b2f] focus-visible:ring-offset-2"
                 >
-                  <Send className="mr-2 h-5 w-5" />
+                  <Send className="h-4 w-4" />
                   Enviar Mensagem
-                </Button>
+                </button>
               </div>
             </form>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

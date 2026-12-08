@@ -7,12 +7,14 @@ import Services from "./components/Services";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background-cream">
+    <div className="min-h-screen bg-[#faf8f4] text-[#172026]">
       <Header />
-      <Hero />
-      <About />
-      <Services />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

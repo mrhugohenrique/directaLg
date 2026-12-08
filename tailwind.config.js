@@ -9,9 +9,9 @@ module.exports = {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: "1.5rem",
       screens: {
-        "2xl": "1400px",
+        "2xl": "1280px",
       },
     },
     extend: {
@@ -49,36 +49,25 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        'brand-dark': '#494949',
-        'brand-medium': '#5a5a5a',
-        'brand-light': '#6b6b6b',
-        'background-cream': '#FFFDF6',
-        'background-warm': '#E0DCC8',
-        'background-warm-dark': '#C2BEAA',
+        'brand-dark': '#172026',
+        'brand-medium': '#525b61',
+        'brand-light': '#7b848a',
+        'brand-bronze': '#9a6b2f',
+        'background-cream': '#faf8f4',
+        'background-warm': '#f3efe7',
+        'background-warm-dark': '#e5dfd5',
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-      },
       fontFamily: {
-        sans: ['Poppins', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
     },
   },
   plugins: [],
-} 
+};

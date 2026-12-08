@@ -1,20 +1,18 @@
-"use client"
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { Briefcase, Megaphone, User, Menu, X } from 'lucide-react';
-import { Button } from './ui/button';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface NavItem {
   id: string;
   label: string;
-  icon: React.ElementType;
 }
 
 const navItems: NavItem[] = [
-  { id: 'services', label: 'Serviços', icon: Briefcase },
-  { id: 'about', label: 'Sobre', icon: Megaphone },
-  { id: 'contact', label: 'Contato', icon: User }
+  { id: "about", label: "Sobre" },
+  { id: "services", label: "Serviços" },
+  { id: "contact", label: "Contato" },
 ];
 
 const Header = () => {
@@ -23,98 +21,96 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 12);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);
     if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
+      section.scrollIntoView({ behavior: "smooth" });
       setIsMobileMenuOpen(false);
     }
   };
 
   return (
-    <header 
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-gradient-to-r from-brand-dark to-brand-medium shadow-lg py-2' 
-          : 'bg-transparent py-4'
+    <header
+      className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
+        isScrolled
+          ? "border-[#e5dfd5] bg-[#faf8f4]/95 backdrop-blur-sm"
+          : "border-[#e5dfd5]/70 bg-[#faf8f4]"
       }`}
     >
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="flex justify-between items-center">
-          <motion.div 
-            className="text-2xl font-bold text-background-cream"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex h-16 items-center justify-between">
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex items-baseline gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b2f] focus-visible:ring-offset-2"
           >
-            L&G Directa
-          </motion.div>
+            <span className="font-serif text-xl font-medium tracking-tight text-[#172026]">
+              L&amp;G Directa
+            </span>
+            <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[#7b848a] sm:inline">
+              Consultoria
+            </span>
+          </button>
 
-          {/* Desktop Navigation */}
-          <motion.nav 
-            className="hidden md:flex space-x-6"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Navegação principal">
             {navItems.map((item) => (
-              <Button
+              <button
                 key={item.id}
-                variant="ghost"
-                className="text-background-cream hover:text-white hover:bg-brand-light/30 transition-all duration-300 rounded-md px-4 py-2"
+                type="button"
                 onClick={() => scrollToSection(item.id)}
+                className="text-sm font-medium text-[#525b61] transition-colors hover:text-[#172026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b2f] focus-visible:ring-offset-2"
               >
-                <item.icon className="mr-2 h-4 w-4" />
                 {item.label}
-              </Button>
+              </button>
             ))}
-          </motion.nav>
-
-          {/* Mobile Menu Button */}
-          <motion.div 
-            className="md:hidden"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Button
-              variant="ghost"
-              className="text-background-cream hover:text-white hover:bg-brand-light/30 transition-all duration-300"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact")}
+              className="rounded-md bg-[#172026] px-4 py-2 text-sm font-medium text-[#faf8f4] transition-colors hover:bg-[#27343d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b2f] focus-visible:ring-offset-2"
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </Button>
-          </motion.div>
+              Agendar conversa
+            </button>
+          </nav>
+
+          <div className="md:hidden">
+            <button
+              type="button"
+              aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#e5dfd5] text-[#172026] transition-colors hover:bg-[#f3efe7]"
+            >
+              {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Navigation */}
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
+              animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="md:hidden mt-4"
+              transition={{ duration: 0.2 }}
+              className="overflow-hidden border-t border-[#e5dfd5] md:hidden"
             >
-              <nav className="flex flex-col space-y-2">
+              <nav className="flex flex-col gap-1 py-3" aria-label="Navegação móvel">
                 {navItems.map((item) => (
-                  <Button
+                  <button
                     key={item.id}
-                    variant="ghost"
-                    className="text-background-cream hover:text-white hover:bg-brand-light/30 transition-all duration-300 justify-start rounded-md px-4 py-2"
+                    type="button"
                     onClick={() => scrollToSection(item.id)}
+                    className="rounded-md px-3 py-2 text-left text-sm font-medium text-[#525b61] transition-colors hover:bg-[#f3efe7] hover:text-[#172026]"
                   >
-                    <item.icon className="mr-2 h-4 w-4" />
                     {item.label}
-                  </Button>
+                  </button>
                 ))}
               </nav>
             </motion.div>

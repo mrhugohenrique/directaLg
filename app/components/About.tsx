@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import React from 'react';
-import { Briefcase, Users, Lightbulb, CheckCircle } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { Card, CardContent } from './ui/card';
+import React from "react";
+import { Briefcase, Users, Lightbulb, CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface AboutCard {
+  code: string;
   title: string;
   description: string;
   icon: React.ElementType;
@@ -13,87 +13,77 @@ interface AboutCard {
 
 const aboutData: AboutCard[] = [
   {
+    code: "01",
     title: "25 Anos de Experiência",
-    description: "L&G Directa Consultoria: há 25 anos oferecendo soluções corporativas personalizadas que impulsionam a inovação em produtos, sistemas e processos, garantindo a continuidade e o sucesso dos negócios de nossos clientes.",
-    icon: Briefcase
+    description:
+      "Há 25 anos oferecendo soluções corporativas personalizadas que impulsionam a inovação em produtos, sistemas e processos, garantindo continuidade e solidez aos negócios.",
+    icon: Briefcase,
   },
   {
+    code: "02",
     title: "Inovação e Agilidade",
-    description: "Com um atendimento ágil e diferenciado, ajudamos a transformar desafios em diferenciais competitivos, elevando os resultados e a performance empresarial.",
-    icon: Lightbulb
+    description:
+      "Atendimento ágil e estruturado para transformar gargalos operacionais em vantagens competitivas mensuráveis.",
+    icon: Lightbulb,
   },
   {
+    code: "03",
     title: "Equipe Especializada",
-    description: "Nossa equipe, formada por executivos e especialistas certificados, traz uma vasta experiência em gestão empresarial e estudos técnicos, prontos para apoiar sua empresa a alcançar novos patamares de sucesso.",
-    icon: Users
+    description:
+      "Executivos e especialistas certificados com sólida vivência em gestão empresarial, controladoria e estudos técnicos.",
+    icon: Users,
   },
   {
+    code: "04",
     title: "Soluções Personalizadas",
-    description: "Oferecemos soluções corporativas sob medida, focadas em impulsionar a inovação e garantir o sucesso contínuo dos negócios de nossos clientes.",
-    icon: CheckCircle
-  }
+    description:
+      "Projetos desenhados de forma modular conforme o estágio de maturidade, estrutura societária e metas de cada organização.",
+    icon: CheckCircle,
+  },
 ];
 
 const About = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5
-      }
-    }
-  };
-
   return (
-    <section id="about" className="bg-gradient-to-br from-background-warm via-background-warm to-background-warm-dark py-20 px-6 md:px-12">
-      <div className="container mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-brand-dark mb-4">
-            Sobre a L&G Directa
-          </h2>
-          <p className="text-brand-medium max-w-3xl mx-auto">
-            Somos uma consultoria especializada em transformação digital e gestão empresarial, 
-            comprometida em entregar resultados excepcionais para nossos clientes.
+    <section id="about" className="border-y border-[#e5dfd5] bg-[#f3efe7] py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9a6b2f]">
+            Sobre a L&amp;G Directa
           </p>
-        </motion.div>
+          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-[#172026] sm:text-4xl">
+            Estrutura executiva para negócios que exigem continuidade.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[#525b61]">
+            Atuamos na transformação organizacional e tecnológica das empresas, conectando
+            governança, planejamento e dados gerenciais em resultados práticos.
+          </p>
+        </div>
 
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {aboutData.map((card, index) => (
-            <motion.div key={index} variants={cardVariants}>
-              <Card className="bg-gradient-to-br from-white/90 to-white/70 backdrop-blur-sm hover:shadow-lg transition-all duration-300 h-full">
-                <CardContent className="p-6">
-                  <div className="flex items-center mb-4">
-                    <card.icon className="w-6 h-6 mr-2 text-brand-dark" />
-                    <h3 className="text-xl font-semibold text-brand-dark">{card.title}</h3>
-                  </div>
-                  <p className="text-brand-medium">{card.description}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
+            <motion.article
+              key={card.code}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35, delay: index * 0.05 }}
+              className="flex flex-col justify-between rounded-lg border border-[#e5dfd5] bg-white p-6"
+            >
+              <div>
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="font-mono text-xs font-medium tracking-wider text-[#9a6b2f]">
+                    {card.code}
+                  </span>
+                  <card.icon className="h-5 w-5 text-[#525b61]" strokeWidth={1.75} />
+                </div>
+                <h3 className="text-lg font-semibold text-[#172026]">{card.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#525b61]">
+                  {card.description}
+                </p>
+              </div>
+            </motion.article>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

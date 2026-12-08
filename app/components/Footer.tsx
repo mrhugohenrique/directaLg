@@ -1,102 +1,76 @@
-"use client"
+"use client";
 
-import React from 'react';
-import { Facebook, Twitter, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
+import React from "react";
+import { Facebook, Twitter, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" }
+    { icon: Linkedin, href: "#contact", label: "LinkedIn" },
+    { icon: Facebook, href: "#contact", label: "Facebook" },
+    { icon: Twitter, href: "#contact", label: "Twitter" },
   ];
 
   const contactInfo = [
     { icon: Phone, text: "+55 71 99904-0095", href: "tel:+5571999040095" },
     { icon: Mail, text: "contato@lgdirecta.com.br", href: "mailto:contato@lgdirecta.com.br" },
-    { icon: MapPin, text: "Salvador, Bahia - Brasil", href: "#" }
+    { icon: MapPin, text: "Salvador, Bahia - Brasil", href: "#contact" },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5
-      }
-    }
-  };
-
   return (
-    <footer className="bg-gradient-to-r from-brand-dark to-brand-medium text-background-cream py-12">
-      <div className="container mx-auto px-6 md:px-12">
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div variants={itemVariants} className="space-y-4">
-            <h3 className="text-xl font-bold">L&G Directa</h3>
-            <p className="text-background-cream/80">
-              Consultoria especializada em governança corporativa, planejamento estratégico e inteligência de negócios.
+    <footer className="bg-[#172026] py-14 text-[#faf8f4]">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid grid-cols-1 gap-10 pb-10 md:grid-cols-3">
+          <div className="space-y-3">
+            <h3 className="font-serif text-xl font-medium">L&amp;G Directa</h3>
+            <p className="max-w-xs text-sm leading-relaxed text-[#faf8f4]/70">
+              Consultoria especializada em governança corporativa, governança de TI, planejamento
+              estratégico e inteligência de negócios.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div variants={itemVariants} className="space-y-4">
-            <h3 className="text-xl font-bold">Contato</h3>
-            <div className="space-y-3">
-              {contactInfo.map((item, index) => (
-                <a 
-                  key={index}
+          <div className="space-y-3">
+            <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-[#faf8f4]/60">
+              Contato
+            </h4>
+            <div className="space-y-2.5 text-sm">
+              {contactInfo.map((item) => (
+                <a
+                  key={item.text}
                   href={item.href}
-                  className="flex items-center space-x-3 text-background-cream/80 hover:text-background-cream transition-colors"
+                  className="flex items-center gap-2.5 text-[#faf8f4]/80 transition-colors hover:text-[#faf8f4]"
                 >
-                  <item.icon className="w-5 h-5" />
+                  <item.icon className="h-4 w-4 text-[#c2975a]" />
                   <span>{item.text}</span>
                 </a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div variants={itemVariants} className="space-y-4">
-            <h3 className="text-xl font-bold">Redes Sociais</h3>
-            <div className="flex space-x-4">
-              {socialLinks.map((social, index) => (
+          <div className="space-y-3">
+            <h4 className="font-mono text-xs uppercase tracking-[0.14em] text-[#faf8f4]/60">
+              Canais
+            </h4>
+            <div className="flex gap-3">
+              {socialLinks.map((social) => (
                 <a
-                  key={index}
+                  key={social.label}
                   href={social.href}
-                  className="text-background-cream/80 hover:text-background-cream transition-colors"
                   aria-label={social.label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 text-[#faf8f4]/80 transition-colors hover:border-white/30 hover:text-[#faf8f4]"
                 >
-                  <social.icon size={24} />
+                  <social.icon className="h-4 w-4" />
                 </a>
               ))}
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        <motion.div 
-          className="border-t border-background-cream/20 pt-8 text-center text-background-cream/60"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-        >
-          <p>&copy; {currentYear} Hugo Henrique. Todos os direitos reservados.</p>
-        </motion.div>
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-[#faf8f4]/55 sm:flex-row">
+          <p>&copy; {currentYear} L&amp;G Directa Consultoria. Todos os direitos reservados.</p>
+          <p>Desenvolvido por Hugo Henrique</p>
+        </div>
       </div>
     </footer>
   );

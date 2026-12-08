@@ -1,19 +1,11 @@
-"use client"
+"use client";
 
-import React, { useState } from "react"
-import {
-  Building2,
-  Cog,
-  BarChart3,
-  BookOpen,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react"
-import { Button } from "./ui/button"
-import { Card, CardContent } from "./ui/card"
-import { motion } from "framer-motion"
+import React, { useState } from "react";
+import { Building2, Cog, BarChart3, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface ServiceDetail {
+  code: string;
   title: string;
   description: string;
   icon: React.ElementType;
@@ -22,9 +14,10 @@ interface ServiceDetail {
 
 const serviceData: ServiceDetail[] = [
   {
+    code: "01",
     title: "Governança Corporativa",
     description:
-      "Preparamos Organização e Pessoas para implantação dos princípios da Governança Corporativa.",
+      "Preparamos organização e pessoas para implantação consistente dos princípios da Governança Corporativa.",
     icon: Building2,
     details: [
       "Implantação da Estrutura Para a Governança",
@@ -35,9 +28,10 @@ const serviceData: ServiceDetail[] = [
     ],
   },
   {
+    code: "02",
     title: "Governança de TI",
     description:
-      "Apoiamos todo o processo de implantação da Governança de TI, baseados nos Framework COBIT e ITIL.",
+      "Apoiamos todo o processo de implantação da Governança de TI baseado nos frameworks COBIT e ITIL.",
     icon: Cog,
     details: [
       "Desenvolvimento e implantação do Plano Estratégico e Diretor de TI",
@@ -47,9 +41,10 @@ const serviceData: ServiceDetail[] = [
     ],
   },
   {
+    code: "03",
     title: "Planejamento Estratégico",
     description:
-      "Apoiamos e orientamos a elaboração de Plano Estratégico através de um processo participativo.",
+      "Orientamos a elaboração do Plano Estratégico por meio de um processo participativo com liderança e áreas-chave.",
     icon: BarChart3,
     details: [
       "Análise Ambiental e Cenários",
@@ -60,9 +55,10 @@ const serviceData: ServiceDetail[] = [
     ],
   },
   {
+    code: "04",
     title: "Inteligência de Negócios",
     description:
-      "Consiste em um conjunto de soluções de software e serviços que disponibilizam dados fundamentais para o gerenciamento da organização.",
+      "Conjunto de soluções de software e serviços para disponibilizar indicadores confiáveis à gestão.",
     icon: BarChart3,
     details: [
       "Revisão de Processos de Trabalho visando automação",
@@ -73,8 +69,10 @@ const serviceData: ServiceDetail[] = [
     ],
   },
   {
+    code: "05",
     title: "Estudos Técnicos Específicos",
-    description: "Confeccionamos de forma modular diversos trabalhos técnicos.",
+    description:
+      "Confeccionamos de forma modular estudos técnicos, diagnósticos e estruturação de projetos.",
     icon: BookOpen,
     details: [
       "Modelagem de Negócio",
@@ -88,115 +86,95 @@ const serviceData: ServiceDetail[] = [
       "Captação de recursos – BNDES, BNB, DESENBAHIA, FAPESB, FINEP, CNPQ",
     ],
   },
-]
-
-interface ServiceCardProps {
-  service: ServiceDetail;
-  isExpanded: boolean;
-  onToggle: () => void;
-}
-
-const ServiceCard = ({ service, isExpanded, onToggle }: ServiceCardProps) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <Card
-        className={`flex h-full min-h-[400px] flex-col overflow-hidden rounded-xl bg-gradient-to-br from-white/90 to-white/70 backdrop-blur-sm transition-all duration-300 hover:shadow-lg ${isExpanded ? "expanded" : ""}`}
-      >
-        <CardContent className="flex h-full flex-col p-6">
-          <div className="mb-4 flex items-center">
-            <service.icon className="mr-3 h-8 w-8 flex-shrink-0 text-brand-dark" />
-            <h3 className="text-xl font-semibold text-brand-dark">
-              {service.title}
-            </h3>
-          </div>
-          <p className="mb-4 flex-grow text-brand-medium">{service.description}</p>
-          <div className="mt-auto">
-            <Button
-              variant="outline"
-              className="w-full rounded-lg bg-gradient-to-r from-brand-dark to-brand-medium text-white transition-all duration-300 hover:from-brand-medium hover:to-brand-light"
-              onClick={onToggle}
-            >
-              {isExpanded ? "Fechar" : "Saiba Mais"}
-              {isExpanded ? (
-                <ChevronUp className="ml-2 h-4 w-4" />
-              ) : (
-                <ChevronDown className="ml-2 h-4 w-4" />
-              )}
-            </Button>
-          </div>
-          <motion.div
-            className={`card-content mt-4 overflow-hidden`}
-            initial={false}
-            animate={{ height: isExpanded ? "auto" : 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <ul className="list-disc pl-5 text-brand-medium">
-              {service.details.map((detail, idx) => (
-                <li key={idx} className="mb-2">
-                  {detail}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </CardContent>
-      </Card>
-    </motion.div>
-  )
-}
+];
 
 const Services = () => {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
 
   const handleToggle = (index: number) => {
-    setExpandedIndex(expandedIndex === index ? null : index)
-  }
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
+    setExpandedIndex(expandedIndex === index ? null : index);
   };
 
   return (
-    <section
-      id="services"
-      className="rounded-t-3xl bg-gradient-to-br from-background-warm via-background-warm to-background-warm-dark px-6 py-20 md:px-12"
-    >
-      <div className="container mx-auto max-w-7xl">
-        <motion.h2
-          className="mb-12 text-center text-3xl font-bold text-brand-dark md:text-4xl"
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          Nossos Serviços
-        </motion.h2>
-        <motion.div 
-          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {serviceData.map((service, index) => (
-            <ServiceCard
-              key={index}
-              service={service}
-              isExpanded={expandedIndex === index}
-              onToggle={() => handleToggle(index)}
-            />
-          ))}
-        </motion.div>
+    <section id="services" className="bg-[#faf8f4] py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9a6b2f]">
+            Áreas de atuação
+          </p>
+          <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-[#172026] sm:text-4xl">
+            Nossos Serviços
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[#525b61]">
+            Frentes especializadas para estruturar governança, acelerar processos e orientar
+            decisões com base em dados.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {serviceData.map((service, index) => {
+            const isExpanded = expandedIndex === index;
+            return (
+              <article
+                key={service.code}
+                className="flex flex-col rounded-lg border border-[#e5dfd5] bg-white p-6 transition-colors hover:border-[#cfc6b6]"
+              >
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="font-mono text-xs font-medium tracking-wider text-[#9a6b2f]">
+                    {service.code}
+                  </span>
+                  <service.icon className="h-5 w-5 text-[#172026]" strokeWidth={1.75} />
+                </div>
+
+                <h3 className="text-lg font-semibold text-[#172026]">{service.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#525b61]">
+                  {service.description}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => handleToggle(index)}
+                  aria-expanded={isExpanded}
+                  className="mt-6 inline-flex w-full items-center justify-between rounded-md border border-[#e5dfd5] bg-[#faf8f4] px-4 py-2.5 text-sm font-medium text-[#172026] transition-colors hover:bg-[#f3efe7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9a6b2f]"
+                >
+                  <span>{isExpanded ? "Ocultar escopo" : "Ver entregas"}</span>
+                  {isExpanded ? (
+                    <ChevronUp className="h-4 w-4 text-[#525b61]" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4 text-[#525b61]" />
+                  )}
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.22 }}
+                      className="overflow-hidden"
+                    >
+                      <ul className="mt-4 space-y-2 border-t border-[#e5dfd5] pt-4 text-sm text-[#525b61]">
+                        {service.details.map((detail, idx) => (
+                          <li key={idx} className="flex items-start gap-2.5">
+                            <span
+                              className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#9a6b2f]"
+                              aria-hidden="true"
+                            />
+                            <span>{detail}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Services
+export default Services;

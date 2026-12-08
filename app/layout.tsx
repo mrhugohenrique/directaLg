@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const dmSans = DM_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const newsreader = Newsreader({
+  variable: "--font-serif",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "L&G Directa | Consultoria Empresarial",
-  description: "Consultoria especializada em governança corporativa, planejamento estratégico e inteligência de negócios.",
+  title: "L&G Directa | Consultoria Empresarial e Governança",
+  description:
+    "Há 25 anos apoiando organizações em governança corporativa, governança de TI, planejamento estratégico e inteligência de negócios.",
 };
 
 export default function RootLayout({
@@ -23,10 +32,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html
+      lang="pt-BR"
+      className={`${dmSans.variable} ${newsreader.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="font-sans antialiased bg-[#faf8f4] text-[#172026]">
         {children}
       </body>
     </html>
